@@ -10,11 +10,11 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>338f1c6d-aa93-4ba2-ab0c-742069d794f0</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>TR-Engineering</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Projektnummer-Prüfung"/>
-  <Description DefaultValue="Prüft beim Senden, ob im Betreff eine Projektnummer (B/H + 5 oder 6 Ziffern) steht."/>
+  <Description DefaultValue="Prüft beim Senden die Projektnummer im Betreff und zeigt bei neuen Terminen einen Hinweis zum Firmenkalender."/>
   <IconUrl DefaultValue="https://pschwarzonline-bit.github.io/projektnummer-addin/icon-64.png"/>
   <HighResolutionIconUrl DefaultValue="https://pschwarzonline-bit.github.io/projektnummer-addin/icon-128.png"/>
   <SupportUrl DefaultValue="https://pschwarzonline-bit.github.io/projektnummer-addin/commands.html"/>
@@ -40,6 +40,7 @@
   <Permissions>ReadWriteItem</Permissions>
   <Rule xsi:type="RuleCollection" Mode="Or">
     <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="Edit"/>
   </Rule>
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
 
@@ -62,6 +63,7 @@
             <ExtensionPoint xsi:type="LaunchEvent">
               <LaunchEvents>
                 <LaunchEvent Type="OnMessageSend" FunctionName="onMessageSendHandler" SendMode="PromptUser"/>
+                <LaunchEvent Type="OnNewAppointmentOrganizer" FunctionName="onNewAppointmentHandler"/>
               </LaunchEvents>
               <SourceLocation resid="WebViewRuntime.Url"/>
             </ExtensionPoint>

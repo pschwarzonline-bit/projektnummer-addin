@@ -1,5 +1,5 @@
 /*
- * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.2
+ * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.3
  * Prüft beim Senden, ob im Betreff eine Projektnummer steht:
  *   B oder H, gefolgt von 5 oder 6 Ziffern, z. B. B236191, H07117
  * Fehlt sie, fragt Outlook nach: zurück zum Entwurf oder trotzdem senden.
@@ -61,9 +61,43 @@ function onMessageSendHandler(event) {
   }
 }
 
+/*
+ * Neu in 1.3: Hinweis bei neuen Terminen im Firmenkalender.
+ * Sobald ein neuer Termin im Firmenkonto geöffnet wird, erscheint oben eine Hinweisleiste.
+ */
+var KALENDER_HINWEIS =
+  "Achtung: Dieser Termin wird im Firmenkalender gespeichert. Für private Termine oben den Kalender umstellen.";
+
+function onNewAppointmentHandler(event) {
+  var erledigt = false;
+  function abschliessen() {
+    if (erledigt) return;
+    erledigt = true;
+    try { event.completed(); } catch (e) { /* nichts */ }
+  }
+  var timer = setTimeout(abschliessen, 4000);
+  try {
+    Office.context.mailbox.item.notificationMessages.addAsync(
+      "kalenderHinweis",
+      {
+        type: Office.MailboxEnums.ItemNotificationMessageType.InformationalMessage,
+        message: KALENDER_HINWEIS,
+        icon: "Icon.16x16",
+        persistent: true
+      },
+      function () { clearTimeout(timer); abschliessen(); }
+    );
+  } catch (e) {
+    clearTimeout(timer);
+    abschliessen();
+  }
+}
+
 // Registrierung direkt beim Laden (so verlangt es Microsoft) ...
 Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
+Office.actions.associate("onNewAppointmentHandler", onNewAppointmentHandler);
 // ... und zur Sicherheit noch einmal, sobald Office bereit ist
 Office.onReady(function () {
   Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
+  Office.actions.associate("onNewAppointmentHandler", onNewAppointmentHandler);
 });
