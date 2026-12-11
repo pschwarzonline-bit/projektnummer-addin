@@ -1,5 +1,5 @@
 /*
- * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.1
+ * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.2
  * Prüft beim Senden, ob im Betreff eine Projektnummer steht:
  *   B oder H, gefolgt von 5 oder 6 Ziffern, z. B. B236191, H07117
  * Fehlt sie, fragt Outlook nach: zurück zum Entwurf oder trotzdem senden.
@@ -61,6 +61,9 @@ function onMessageSendHandler(event) {
   }
 }
 
-if (typeof Office !== "undefined" && Office.actions) {
+// Registrierung direkt beim Laden (so verlangt es Microsoft) ...
+Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
+// ... und zur Sicherheit noch einmal, sobald Office bereit ist
+Office.onReady(function () {
   Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
-}
+});
