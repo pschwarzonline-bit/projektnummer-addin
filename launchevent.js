@@ -1,5 +1,5 @@
 /*
- * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.3
+ * Projektnummer-Prüfung für Outlook (Smart Alerts, OnMessageSend) – Version 1.4
  * Prüft beim Senden, ob im Betreff eine Projektnummer steht:
  *   B oder H, gefolgt von 5 oder 6 Ziffern, z. B. B236191, H07117
  * Fehlt sie, fragt Outlook nach: zurück zum Entwurf oder trotzdem senden.
@@ -66,7 +66,7 @@ function onMessageSendHandler(event) {
  * Sobald ein neuer Termin im Firmenkonto geöffnet wird, erscheint oben eine Hinweisleiste.
  */
 var KALENDER_HINWEIS =
-  "Achtung: Dieser Termin wird im Firmenkalender gespeichert. Für private Termine oben den Kalender umstellen.";
+  "Achtung: Bitte oben prüfen, in welchem Kalender dieser Termin gespeichert wird (Firma oder privat).";
 
 function onNewAppointmentHandler(event) {
   var erledigt = false;
